@@ -5,7 +5,7 @@
   ...
 }:
 let
-  inherit (config.modules.hardware) gpu;
+  cfg = config.modules.hardware;
 in
 {
   environment.systemPackages = [
@@ -18,7 +18,7 @@ in
   programs = {
     obs-studio = {
       enable = true;
-      package = pkgs.obs-studio.override { cudaSupport = lib.elem "nvidia" gpu; };
+      package = pkgs.obs-studio.override { cudaSupport = lib.elem "nvidia" cfg.gpu; };
     };
     onlyoffice.enable = true;
   };

@@ -30,6 +30,8 @@
     Defaults lecture=never
     Defaults env_keep+="EDITOR VISUAL"
   '';
+  # HACK: show cpu wattage.
+  # https://github.com/aristocratos/btop/issues/1283
   systemd.tmpfiles.rules = [ "z /sys/class/powercap/intel-rapl:0/energy_uj 0440 - rapl - -" ];
   users = {
     groups.rapl.members = [ "vize" ];

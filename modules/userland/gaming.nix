@@ -5,7 +5,7 @@
   ...
 }:
 let
-  inherit (config.modules.hardware) gpu;
+  cfg = config.modules.hardware;
 in
 {
   boot.kernelModules = [ "ntsync" ];
@@ -33,7 +33,7 @@ in
     capSysAdmin = true;
     enable = true;
     openFirewall = true;
-    package = pkgs.sunshine.override { cudaSupport = lib.elem "nvidia" gpu; };
+    package = pkgs.sunshine.override { cudaSupport = lib.elem "nvidia" cfg.gpu; };
   };
   users.users.vize.extraGroups = [ "uinput" ];
 }

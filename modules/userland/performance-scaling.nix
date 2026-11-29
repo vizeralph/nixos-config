@@ -22,6 +22,8 @@ in
       asusd.enable = cfg.type != "power-profiles-daemon";
       power-profiles-daemon.enable = cfg.type != "asusd";
     };
+    # NOTE: prevents race condition.
+    # https://github.com/OpenGamingCollective/asusctl/blob/main/docs/distributions/nixos.md
     systemd.services.asusd.serviceConfig.ExecStartPost = lib.mkIf (cfg.type == "both") (
       let
         busctlSetProperty = "${pkgs.systemd}/bin/busctl set-property xyz.ljones.Asusd /xyz/ljones xyz.ljones.Platform";
