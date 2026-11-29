@@ -1,7 +1,7 @@
 { config, lib, ... }:
 let
   cfg = config.modules.hardware;
-  offload = config.hardware.nvidia.prime.offload.enable;
+  offloadEnabled = config.hardware.nvidia.prime.offload.enable;
 in
 {
   config = lib.mkIf (lib.elem "nvidia" cfg.gpu) {
@@ -12,9 +12,9 @@ in
       open = lib.mkDefault true;
       powerManagement = {
         enable = lib.mkDefault true;
-        finegrained = lib.mkDefault offload;
+        finegrained = lib.mkDefault offloadEnabled;
       };
-      prime.offload.enableOffloadCmd = lib.mkDefault offload;
+      prime.offload.enableOffloadCmd = lib.mkDefault offloadEnabled;
     };
     nix.settings = {
       substituters = [ "https://cache.nixos-cuda.org" ];
