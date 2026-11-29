@@ -21,6 +21,7 @@ in
   };
 
   config = {
+    # boot.kernelParams = [ "cfg80211.ieee80211_regdom=PH" ];
     networking = {
       nameservers = lib.mkIf backends.${cfg.type} [
         "127.0.0.1"

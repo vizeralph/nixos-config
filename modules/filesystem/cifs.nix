@@ -1,5 +1,5 @@
 let
-  mount = share: {
+  mount = share: access: {
     device = "//192.168.50.1/${share}";
     fsType = "cifs";
     options = [
@@ -13,16 +13,24 @@ let
       "x-systemd.mount-timeout=5s"
 
       "credentials=/etc/samba/credentials"
-      "uid=vize"
-      "gid=users"
       "seal"
-      "vers=3.1.1"
-    ];
+      "noposix"
+    ]
+    ++ access;
   };
 in
 {
   fileSystems = {
-    "/mnt/family" = mount "family";
-    "/mnt/personal" = mount "personal";
+    "/mnt/family" = mount "family" [
+      "gid=smb"
+      "file_mode=0660"
+      "dir_mode=0770"
+    ];
+    "/mnt/personal" = mount "personal" [
+      "uid=vize"
+      "file_mode=0600"
+      "dir_mode=0700"
+    ];
   };
+  users.groups.smb.members = [ "vize" ];
 }

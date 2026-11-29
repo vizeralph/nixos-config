@@ -20,7 +20,7 @@
         inputs.nixpkgs.lib.nixosSystem {
           modules = [
             hostModule
-            { networking.hostName = hostName; }
+            { networking = { inherit hostName; }; }
           ];
           specialArgs = { inherit inputs; };
         };
