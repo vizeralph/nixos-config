@@ -4,7 +4,8 @@ let
 in
 {
   imports = [
-    ./grub.nix
+    ./grub
+
     ./refind.nix
   ];
 

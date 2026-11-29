@@ -17,8 +17,8 @@ in
         "2606:1a40::11#p2.freedns.controld.com"
         "2606:1a40:1::11#p2.freedns.controld.com"
       ];
-      DNSOverTLS = true;
       DNSSEC = true;
+      DNSOverTLS = true;
     };
   };
 }

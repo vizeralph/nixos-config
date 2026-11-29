@@ -13,6 +13,7 @@ in
     default = "saved";
     device = "nodev";
     efiSupport = true;
+    extraFiles."theme/icons/nixos.png" = ./nixos.png;
     splashImage = null;
     theme = pkgs.fetchFromGitHub {
       owner = "Jacksaur";

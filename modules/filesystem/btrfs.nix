@@ -72,7 +72,7 @@ in
           '';
 
           #############
-          # [Install] #
+          # [INSTALL] #
           #############
           requiredBy = [ "sysroot.mount" ];
         };

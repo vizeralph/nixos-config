@@ -85,7 +85,7 @@
       '';
 
       #############
-      # [Install] #
+      # [INSTALL] #
       #############
       wantedBy = [ "multi-user.target" ];
     };
@@ -131,7 +131,7 @@
       '';
 
       #############
-      # [Install] #
+      # [INSTALL] #
       #############
       wantedBy = [ "multi-user.target" ];
     };
