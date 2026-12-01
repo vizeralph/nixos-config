@@ -1,12 +1,11 @@
 {
   imports = [
     ./bootloader
+    ./display-manager/greetd
     ./filesystem
     ./hardware
     ./networking
     ./userland
-
-    ./display-manager/greetd.nix
 
     ./core.nix
     ./imaging.nix
