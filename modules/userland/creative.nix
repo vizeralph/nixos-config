@@ -12,7 +12,6 @@ in
     pkgs.davinci-resolve
     pkgs.gimp
     pkgs.krita
-    pkgs.libreoffice
   ];
   nixpkgs.config.allowUnfreePackages = [ "davinci-resolve" ];
   programs = {

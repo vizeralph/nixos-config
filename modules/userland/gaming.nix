@@ -10,7 +10,6 @@ in
 {
   boot.kernelModules = [ "ntsync" ];
   environment.systemPackages = [
-    pkgs.gamescope
     pkgs.heroic
     pkgs.moonlight-qt
     pkgs.osu-lazer-bin

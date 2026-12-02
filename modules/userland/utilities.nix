@@ -5,7 +5,6 @@
     pkgs.bat
     pkgs.eza
     pkgs.starship
-    pkgs.wget
     pkgs.yazi
     pkgs.zoxide
   ];

@@ -3,10 +3,7 @@
 {
   imports = [ inputs.nixos-wsl.nixosModules.default ];
 
-  environment.systemPackages = [
-    pkgs.git
-    pkgs.wget
-  ];
+  environment.systemPackages = [ pkgs.git ];
   nix.settings.experimental-features = [
     "flakes"
     "nix-command"
