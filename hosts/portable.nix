@@ -4,7 +4,7 @@
   imports = [
     (inputs.self + "/modules")
     (inputs.self + "/modules/filesystem/cifs.nix")
-    (inputs.self + "/modules/patches/speaker-headphone-routing.nix")
+    (inputs.self + "/modules/patches/analog-audio-routing.nix")
   ];
 
   modules = {
