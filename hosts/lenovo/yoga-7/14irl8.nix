@@ -8,7 +8,6 @@
     gpu = [ "intel" ];
   };
 
-  boot.loader.efi.canTouchEfiVariables = true;
   hardware.enableRedistributableFirmware = true;
   nixpkgs.hostPlatform = "x86_64-linux";
   swapDevices = [

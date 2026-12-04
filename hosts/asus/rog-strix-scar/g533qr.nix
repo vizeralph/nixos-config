@@ -21,10 +21,7 @@
     userland.performanceScaling.type = "asusd";
   };
 
-  boot = {
-    kernelParams = [ "processor.max_cstate=1" ];
-    loader.efi.canTouchEfiVariables = true;
-  };
+  boot.kernelParams = [ "processor.max_cstate=1" ];
   hardware = {
     enableRedistributableFirmware = true;
     nvidia.prime = {

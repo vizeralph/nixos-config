@@ -4,14 +4,8 @@ let
 in
 {
   config = lib.mkMerge [
-    (lib.mkIf (lib.elem "amd" cfg.cpu) {
-      boot.kernelModules = [ "kvm-amd" ];
-      hardware.cpu.amd.updateMicrocode = true;
-    })
+    (lib.mkIf (lib.elem "amd" cfg.cpu) { hardware.cpu.amd.updateMicrocode = true; })
 
-    (lib.mkIf (lib.elem "amd" cfg.gpu) {
-      hardware.amdgpu.opencl.enable = true;
-      services.xserver.videoDrivers = [ "amdgpu" ];
-    })
+    (lib.mkIf (lib.elem "amd" cfg.gpu) { hardware.amdgpu.opencl.enable = true; })
   ];
 }

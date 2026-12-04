@@ -4,6 +4,7 @@
   boot.kernelPackages = pkgs.linuxPackages_latest;
   hardware.bluetooth.enable = true;
   nix = {
+    channel.enable = false;
     gc = {
       automatic = true;
       dates = "Mon 00:00:00";
@@ -26,10 +27,14 @@
       };
     })
   ];
-  security.sudo.extraConfig = ''
-    Defaults lecture=never
-    Defaults env_keep+="EDITOR VISUAL"
-  '';
+  security.sudo = {
+    execWheelOnly = true;
+    extraConfig = ''
+      Defaults lecture=never
+      Defaults env_keep+="EDITOR VISUAL"
+    '';
+  };
+  services.fwupd.enable = true;
   # HACK: show cpu wattage.
   # https://github.com/aristocratos/btop/issues/1283
   systemd.tmpfiles.rules = [ "z /sys/class/powercap/intel-rapl:0/energy_uj 0440 - rapl - -" ];

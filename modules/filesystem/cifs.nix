@@ -32,5 +32,6 @@ in
       "dir_mode=0700"
     ];
   };
+  systemd.tmpfiles.rules = [ "f /etc/samba/credentials 0600 root root - -" ];
   users.groups.smb.members = [ "vize" ];
 }

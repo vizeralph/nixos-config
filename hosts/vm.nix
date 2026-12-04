@@ -3,7 +3,6 @@
 {
   imports = [ (inputs.self + "/modules") ];
 
-  boot.loader.efi.canTouchEfiVariables = true;
   nixpkgs.hostPlatform = "x86_64-linux";
   swapDevices = [
     {

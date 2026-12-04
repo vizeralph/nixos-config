@@ -25,9 +25,10 @@ in
   };
 
   config.boot = {
-    consoleLogLevel = if cfg.verbose then 4 else 3;
+    consoleLogLevel = lib.mkIf (!cfg.verbose) 3;
     kernelParams = lib.optionals (!cfg.verbose) [ "quiet" ];
     loader = {
+      efi.canTouchEfiVariables = !config.boot.loader.grub.efiInstallAsRemovable;
       grub.enable = cfg.type == "grub";
       systemd-boot.enable = cfg.type == "systemd-boot";
       timeout = 1;

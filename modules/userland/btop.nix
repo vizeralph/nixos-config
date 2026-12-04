@@ -19,7 +19,7 @@ in
     permissions = "u=rx,g=rx,o=";
     owner = "root";
     group = "rapl";
-    source = "${btop}/bin/btop";
+    source = lib.getExe btop;
     capabilities = "cap_perfmon+ep";
   };
 }

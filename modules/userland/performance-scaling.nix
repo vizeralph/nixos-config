@@ -26,7 +26,7 @@ in
     # https://github.com/OpenGamingCollective/asusctl/blob/main/docs/distributions/nixos.md
     systemd.services.asusd.serviceConfig.ExecStartPost = lib.mkIf (cfg.type == "both") (
       let
-        busctlSetProperty = "${pkgs.systemd}/bin/busctl set-property xyz.ljones.Asusd /xyz/ljones xyz.ljones.Platform";
+        busctlSetProperty = "${lib.getExe' pkgs.systemd "busctl"} set-property xyz.ljones.Asusd /xyz/ljones xyz.ljones.Platform";
       in
       map (property: "${busctlSetProperty} ${property} b false") [
         "ChangePlatformProfileOnAc"

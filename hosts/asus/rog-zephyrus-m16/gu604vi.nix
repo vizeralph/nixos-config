@@ -21,10 +21,7 @@
     userland.performanceScaling.type = "asusd";
   };
 
-  boot = {
-    kernelParams = [ "mem_sleep_default=s2idle" ];
-    loader.efi.canTouchEfiVariables = true;
-  };
+  boot.kernelParams = [ "mem_sleep_default=s2idle" ];
   hardware = {
     enableRedistributableFirmware = true;
     nvidia.prime = {

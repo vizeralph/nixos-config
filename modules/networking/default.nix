@@ -40,6 +40,8 @@ in
         };
       };
       nftables.enable = true;
+      # FIXME: no MAC rotation.
+      # https://wiki.archlinux.org/title/MAC_address_spoofing#NetworkManager
       wireless.iwd.settings.General.AddressRandomization = "network";
     };
     services.firewalld = {

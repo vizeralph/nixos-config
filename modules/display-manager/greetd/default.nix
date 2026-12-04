@@ -23,7 +23,13 @@ in
         # TODO: configure greeter.qml.
         "${lib.getExe pkgs.cage} -s -- ${lib.getExe pkgs.quickshell} --path ${./greeter.qml}"
       else
-        "${lib.getExe pkgs.tuigreet} --remember-session --remember --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions --session-wrapper '${pkgs.systemd}/bin/systemd-cat --identifier=wayland-session'";
+        lib.escapeShellArgs [
+          (lib.getExe pkgs.tuigreet)
+          "--remember-session"
+          "--remember"
+          "--sessions=${config.services.displayManager.sessionData.desktops}/share/wayland-sessions"
+          "--session-wrapper=${lib.getExe' pkgs.systemd "systemd-cat"} --identifier=wayland-session"
+        ];
     useTextGreeter = cfg.type == "terminal";
   };
 }

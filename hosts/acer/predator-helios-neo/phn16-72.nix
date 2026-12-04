@@ -11,7 +11,6 @@
     ];
   };
 
-  boot.loader.efi.canTouchEfiVariables = true;
   hardware = {
     enableRedistributableFirmware = true;
     nvidia.prime = {

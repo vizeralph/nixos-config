@@ -9,10 +9,7 @@ let
 in
 {
   config = lib.mkMerge [
-    (lib.mkIf (lib.elem "intel" cfg.cpu) {
-      boot.kernelModules = [ "kvm-intel" ];
-      hardware.cpu.intel.updateMicrocode = true;
-    })
+    (lib.mkIf (lib.elem "intel" cfg.cpu) { hardware.cpu.intel.updateMicrocode = true; })
 
     (lib.mkIf (lib.elem "intel" cfg.gpu) {
       hardware.graphics.extraPackages = [
@@ -20,7 +17,6 @@ in
         pkgs.intel-media-driver
         pkgs.vpl-gpu-rt
       ];
-      services.xserver.videoDrivers = [ "modesetting" ];
     })
   ];
 }

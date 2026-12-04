@@ -20,7 +20,7 @@
       staticAltitude = 0;
     };
   };
-  # HACK: fixes gio deadlock.
+  # HACK: fix gio deadlock.
   # https://bugs.launchpad.net/ubuntu/+source/geoclue-2.0/+bug/2173083
   systemd.services.geoclue.serviceConfig.Environment = "GIO_USE_PROXY_RESOLVER=dummy";
   time.timeZone = lib.mkDefault "Asia/Manila";
