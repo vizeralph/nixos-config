@@ -17,7 +17,6 @@
         "nvidia"
       ];
     };
-    networking.domainNameSystem.type = "dnsproxy";
     userland.performanceScaling.type = "asusd";
   };
 
