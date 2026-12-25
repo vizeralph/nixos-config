@@ -1,24 +1,12 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
-let
-  cfg = config.modules.hardware;
-in
+{ pkgs, ... }:
+
 {
   environment.systemPackages = [
     pkgs.davinci-resolve
     pkgs.gimp
     pkgs.krita
+    pkgs.obs-studio
   ];
   nixpkgs.config.allowUnfreePackages = [ "davinci-resolve" ];
-  programs = {
-    obs-studio = {
-      enable = true;
-      package = pkgs.obs-studio.override { cudaSupport = lib.elem "nvidia" cfg.gpu; };
-    };
-    onlyoffice.enable = true;
-  };
+  programs.onlyoffice.enable = true;
 }
