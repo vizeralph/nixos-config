@@ -1,4 +1,5 @@
 let
+  credentials = "/etc/samba/credentials";
   mount = share: access: {
     device = "//192.168.50.1/${share}";
     fsType = "cifs";
@@ -12,7 +13,7 @@ let
       "x-systemd.idle-timeout=60"
       "x-systemd.mount-timeout=5s"
 
-      "credentials=/etc/samba/credentials"
+      "credentials=${credentials}"
       "seal"
       "noposix"
     ]
@@ -32,6 +33,6 @@ in
       "dir_mode=0700"
     ];
   };
-  systemd.tmpfiles.rules = [ "f /etc/samba/credentials 0600 root root - -" ];
+  systemd.tmpfiles.rules = [ "f ${credentials} 0600 root root - -" ];
   users.groups.smb.members = [ "vize" ];
 }

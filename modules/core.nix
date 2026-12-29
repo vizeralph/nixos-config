@@ -22,7 +22,7 @@
   nixpkgs.overlays = [
     (_: prev: {
       stable = import inputs.nixpkgs-stable {
-        config = { inherit (prev.config) allowUnfreePackages permittedInsecurePackages; };
+        config = { inherit (prev.config) allowUnfreePackages; };
         localSystem = { inherit (prev.stdenv.hostPlatform) system; };
       };
     })

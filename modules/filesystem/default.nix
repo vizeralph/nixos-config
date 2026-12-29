@@ -20,7 +20,7 @@
   };
 
   config = {
-    boot.zswap.enable = lib.mkIf (config.swapDevices != [ ]) (!config.zramSwap.enable);
+    boot.zswap.enable = config.swapDevices != [ ] && !config.zramSwap.enable;
     fileSystems."/boot" = {
       fsType = "vfat";
       label = "BOOT";

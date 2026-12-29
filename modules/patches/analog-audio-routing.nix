@@ -1,38 +1,33 @@
-{ config, pkgs, ... }:
-
 {
-  environment.etc = {
-    "alsa-card-profile/paths/analog-output-speaker.conf".source = pkgs.substitute {
-      src = "${config.services.pipewire.package}/share/alsa-card-profile/mixer/paths/analog-output-speaker.conf";
-      substitutions = [
-        "--replace-fail"
-        ''
-          [Jack Headphone]
-          state.plugged = no
-          state.unplugged = unknown
-        ''
-        ''
-          [Jack Headphone]
-          state.plugged = unknown
-          state.unplugged = unknown
-        ''
-      ];
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  keepAvailable =
+    name: connector:
+    let
+      section = availability: ''
+        [Jack ${connector}]
+        state.plugged = ${availability}
+        state.unplugged = unknown
+      '';
+    in
+    {
+      "alsa-card-profile/paths/${name}.conf".source = pkgs.substitute {
+        src = "${config.services.pipewire.package}/share/alsa-card-profile/mixer/paths/${name}.conf";
+        substitutions = [
+          "--replace-fail"
+          (section "no")
+          (section "unknown")
+        ];
+      };
     };
-    "alsa-card-profile/paths/analog-input-internal-mic.conf".source = pkgs.substitute {
-      src = "${config.services.pipewire.package}/share/alsa-card-profile/mixer/paths/analog-input-internal-mic.conf";
-      substitutions = [
-        "--replace-fail"
-        ''
-          [Jack Mic]
-          state.plugged = no
-          state.unplugged = unknown
-        ''
-        ''
-          [Jack Mic]
-          state.plugged = unknown
-          state.unplugged = unknown
-        ''
-      ];
-    };
-  };
+in
+{
+  environment.etc = lib.mkMerge [
+    (keepAvailable "analog-output-speaker" "Headphone")
+    (keepAvailable "analog-input-internal-mic" "Mic")
+  ];
 }

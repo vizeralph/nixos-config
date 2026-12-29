@@ -28,7 +28,7 @@ in
           "--remember-session"
           "--remember"
           "--sessions=${config.services.displayManager.sessionData.desktops}/share/wayland-sessions"
-          "--session-wrapper=${lib.getExe' pkgs.systemd "systemd-cat"} --identifier=wayland-session"
+          "--session-wrapper=${lib.getExe' config.systemd.package "systemd-cat"} --identifier=wayland-session"
         ];
     useTextGreeter = cfg.type == "terminal";
   };

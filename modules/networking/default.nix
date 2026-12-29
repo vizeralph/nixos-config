@@ -28,12 +28,12 @@ in
         "::1"
       ];
       networkmanager = {
-        dns = lib.mkIf backends.${cfg.type} "none";
-        enable = true;
-        settings.connection = {
+        connectionConfig = {
           "ipv4.dhcp-send-hostname" = 0;
           "ipv6.dhcp-send-hostname" = 0;
         };
+        dns = lib.mkIf backends.${cfg.type} "none";
+        enable = true;
         wifi = {
           backend = "iwd";
           macAddress = "random";

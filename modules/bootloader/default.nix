@@ -3,17 +3,12 @@ let
   cfg = config.modules.bootloader;
 in
 {
-  imports = [
-    ./grub
-
-    ./refind.nix
-  ];
+  imports = [ ./grub ];
 
   options.modules.bootloader = {
     type = lib.mkOption {
       type = lib.types.enum [
         "grub"
-        "refind"
         "systemd-boot"
       ];
       default = "systemd-boot";
@@ -29,7 +24,6 @@ in
     kernelParams = lib.optionals (!cfg.verbose) [ "quiet" ];
     loader = {
       efi.canTouchEfiVariables = !config.boot.loader.grub.efiInstallAsRemovable;
-      grub.enable = cfg.type == "grub";
       systemd-boot.enable = cfg.type == "systemd-boot";
       timeout = 1;
     };

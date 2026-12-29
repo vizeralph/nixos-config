@@ -7,10 +7,6 @@
     longitude = 122.0;
     provider = "geoclue2";
   };
-  networking.timeServers = [
-    "ph.pool.ntp.org"
-    "asia.pool.ntp.org"
-  ];
   services = {
     automatic-timezoned.enable = true;
     geoclue2 = {

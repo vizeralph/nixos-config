@@ -35,5 +35,4 @@ in
     openFirewall = true;
     package = pkgs.sunshine.override { cudaSupport = lib.elem "nvidia" cfg.gpu; };
   };
-  users.users.vize.extraGroups = [ "uinput" ];
 }

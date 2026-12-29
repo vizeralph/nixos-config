@@ -10,11 +10,7 @@ in
       dynamicBoost.enable = lib.mkDefault true;
       moduleParams.nvidia.NVreg_EnableS0ixPowerManagement = lib.mkDefault 1;
       open = lib.mkDefault true;
-      powerManagement = {
-        enable = lib.mkDefault true;
-        finegrained = lib.mkDefault offloadEnabled;
-      };
-      prime.offload.enableOffloadCmd = lib.mkDefault offloadEnabled;
+      powerManagement.finegrained = lib.mkDefault offloadEnabled;
     };
     nix.settings = {
       substituters = [ "https://cache.nixos-cuda.org" ];
